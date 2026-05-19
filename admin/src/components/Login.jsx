@@ -7,6 +7,12 @@ const Login = ({ setToken }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  // Autofill email and password
+  const fillAdminDemo = () => {
+    setEmail("admin@gmail.com");
+    setPassword("admin@123");
+  };
+
   const submitHandler = async (e) => {
     try {
       e.preventDefault();
@@ -35,7 +41,7 @@ const Login = ({ setToken }) => {
             <input
               className=" rounded-md w-full px-3 py-2 border border-gray-300 outline-none "
               type="email"
-              placeholder="your@gmial.com"
+              placeholder="admin@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -46,13 +52,17 @@ const Login = ({ setToken }) => {
             <input
               className="rounded-md w-full px-3 py-2 border border-gray-300 outline-none"
               type="password"
-              placeholder="password"
+              placeholder="********"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
             />
           </div>
-          <button className="mt-2 w-full py-2 px-4 rounded-md text-white bg-black" type="submit">
+          <button
+            onClick={fillAdminDemo}
+            className="mt-2 w-full py-2 px-4 rounded-md text-white bg-black"
+            type="submit"
+          >
             Login
           </button>
         </form>
