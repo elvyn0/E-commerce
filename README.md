@@ -9,26 +9,31 @@ The platform includes product browsing, category-based filtering, cart managemen
 ## ⚙️ Tech Stack
 
 ### Frontend
+
 - React
 - JavaScript (ES6+)
 - Tailwind CSS
 - HTML5 & CSS3
 
 ### Backend
+
 - Node.js
 - Express.js
 - REST APIs
 
 ### Database & Authentication
+
 - MongoDB
 - Mongoose
 - JWT Authentication
 
 ### Payments & Integrations
+
 - Stripe Payment Gateway
 - Cash on Delivery (COD)
 
 ### Tools & Deployment
+
 - Git & GitHub
 - Vercel
 - Render
@@ -39,6 +44,7 @@ The platform includes product browsing, category-based filtering, cart managemen
 ## 🔥 Key Features
 
 ### User Features
+
 - User registration and login system
 - Browse products by category
 - Filter products for men, women, and kids
@@ -50,6 +56,7 @@ The platform includes product browsing, category-based filtering, cart managemen
 - Responsive design for multiple devices
 
 ### Admin Features
+
 - Admin authentication and dashboard
 - Add new clothing products
 - Update existing products
@@ -60,7 +67,8 @@ The platform includes product browsing, category-based filtering, cart managemen
 
 ## 🌐 Live Demo
 
-🔗 
+🔗 https://textures-sable-ten.vercel.app
+🔗 Admin Panel : https://texturesadminpanel.vercel.app
 
 ---
 
@@ -71,3 +79,4 @@ git clone https://github.com/elvyn0/E-commerce.git
 cd textures
 npm install
 npm run dev
+```
