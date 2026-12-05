@@ -1,10 +1,11 @@
-import React, { useContext, useEffect, useMemo, useState } from "react";
+import React, { useContext, useMemo, useState } from "react";
 import { ShopContext } from "../context/ShopContext";
 import assets from "../assets/assets";
 import Title from "../components/Title";
 import ProductItems from "../components/ProductItems";
 import ProductCardSkeleton from "../components/ProductCardSkeleton";
 import RevealCard from "../components/RevealCard";
+import ScrollToTopButton from "../components/ScrollToTopButton";
 
 const COLLECTION_SIZES =
   "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw";
@@ -65,7 +66,6 @@ function Collection() {
   const [category, setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState([]);
   const [sortType, setSortType] = useState("relevant");
-  const [showScrollTop, setShowScrollTop] = useState(false);
 
   const toggleValue = (setter) => (e) => {
     const value = e.target.value;
@@ -86,15 +86,6 @@ function Collection() {
       setSearch("");
     }
   };
-
-  useEffect(() => {
-    const onScroll = () => {
-      setShowScrollTop(window.scrollY > 360);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   const filterProducts = useMemo(() => {
     let productsCopy = products.slice();
@@ -319,20 +310,7 @@ function Collection() {
         )}
       </main>
 
-      {/* Smooth Back-to-Top Button */}
-      <button
-        type="button"
-        aria-label="Scroll back to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        className={`fixed bottom-6 right-6 z-30 flex items-center gap-1.5 rounded-full bg-black/90 px-4 py-2.5 text-xs font-medium tracking-wide text-white shadow-lg backdrop-blur-sm hover:bg-black transition-all duration-300 cursor-pointer ${
-          showScrollTop
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 translate-y-4 pointer-events-none"
-        }`}
-      >
-        <span aria-hidden="true">↑</span>
-        <span>Top</span>
-      </button>
+      <ScrollToTopButton />
     </div>
   );
 }
