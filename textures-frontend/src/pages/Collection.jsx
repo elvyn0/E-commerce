@@ -130,7 +130,7 @@ function Collection() {
   return (
     <div className="flex flex-col sm:flex-row gap-6 sm:gap-10 pt-8 pb-16 border-t border-gray-200">
       {/* Sidebar Filters */}
-      <aside className="w-full sm:w-60 sm:flex-shrink-0 sm:sticky sm:top-6 sm:self-start">
+      <aside className="w-full sm:w-60 sm:flex-shrink-0 sm:sticky sm:top-24 sm:self-start">
         <div className="flex items-center justify-between">
           <button
             type="button"

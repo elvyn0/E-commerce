@@ -1,103 +1,210 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import assets from "../assets/assets";
-import { Link, NavLink } from "react-router-dom";
-import SearchBar from "./SearchBar";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 
+const NAV_LINKS = [
+  { to: "/", label: "HOME" },
+  { to: "/collection", label: "COLLECTION" },
+  { to: "/about", label: "ABOUT" },
+  { to: "/contact", label: "CONTACT" },
+];
+
 function Navbar() {
-  const { setShowSearch, getCartCount, setToken, navigate, token, setCartItems } = useContext(ShopContext);
-  const [visible, setVisible] = useState(false);
+  const { setShowSearch, getCartCount, setToken, navigate, token, setCartItems } =
+    useContext(ShopContext);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef(null);
+  const location = useLocation();
+
+  const cartCount = getCartCount();
 
   const logout = () => {
-    navigate("/login");
+    setProfileOpen(false);
+    setMobileOpen(false);
     localStorage.removeItem("token");
     setToken("");
     setCartItems({});
+    navigate("/login");
   };
 
-  return (
-    <div className="flex items-center justify-between py-5 font-medium">
-      <Link to="/">
-        <img src={assets.logo} className="w-36 cursor-pointer" />
-      </Link>
-      <ul className="hidden sm:flex gap-5 text-sm text-gray-700">
-        <NavLink to="/" className="flex flex-col items-center gap-1 ">
-          <p>HOME</p>
-          <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
-        </NavLink>
-        <NavLink to="/collection" className="flex flex-col items-center gap-1">
-          <p>COLLECTION</p>
-          <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
-        </NavLink>
-        <NavLink to="/about" className="flex flex-col items-center gap-1">
-          <p>ABOUT</p>
-          <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
-        </NavLink>
-        <NavLink to="contact" className="flex flex-col items-center gap-1">
-          <p>CONTACT</p>
-          <hr className="w-2/4 border-none h-[1.5px] bg-gray-700 hidden" />
-        </NavLink>
-      </ul>
-      <div className="flex items-center gap-6">
-        <Link to="/collection">
-          <img onClick={() => setShowSearch(true)} src={assets.search_icon} className="w-5 cursor-pointer" />
-        </Link>
-        <div className="group relative">
-          <img
-            onClick={() => (token ? null : navigate("/login"))}
-            src={assets.profile_icon}
-            className="w-5 cursor-pointer"
-          />
-          {/* Dropdown Menu */}
+  useEffect(() => {
+    setMobileOpen(false);
+    setProfileOpen(false);
+  }, [location.pathname]);
 
-          {token && (
-            <div className="group-hover:block hidden absolute dropdown-menu right-0 pt-4">
-              <div className="flex flex-col gap-2 w-36 py-3 px-5 bg-slate-100 text-gray-500 rounded ">
-                <p className="cursor-pointer hover:text-black">My Profile</p>
-                <p onClick={() => navigate("/orders")} className="cursor-pointer hover:text-black">
-                  Orders
-                </p>
-                <p onClick={logout} className="cursor-pointer hover:text-black">
-                  Logout
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-        <Link to="/cart" className="relative">
-          <img src={assets.cart_icon} className="w-5  min-w-5" />
-          <p className="absolute right-[-5px] bottom-[-5px] w-4 text-center leading-4 bg-black text-white aspect-square rounded-full text-[8px]">
-            {getCartCount()}
-          </p>
+  useEffect(() => {
+    if (!profileOpen) return;
+    const handleClickOutside = (e) => {
+      if (profileRef.current && !profileRef.current.contains(e.target)) {
+        setProfileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [profileOpen]);
+
+  return (
+    <header className="sticky top-0 z-40 -mx-4 sm:-mx-[5vw] md:-mx-[7vw] lg:-mx-[9vw] px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw] bg-white/95 backdrop-blur-md border-b border-gray-100">
+      <div className="flex items-center justify-between py-4 font-medium">
+        <Link to="/" className="shrink-0">
+          <img
+            src={assets.logo}
+            alt="Textures"
+            className="w-32 sm:w-36 cursor-pointer"
+          />
         </Link>
-        <img onClick={() => setVisible(true)} className="w-5 cursor-pointer sm:hidden" src={assets.menu_icon} />
+
+        {/* Desktop Navigation */}
+        <ul className="hidden sm:flex items-center gap-7 text-xs tracking-wider text-gray-600">
+          {NAV_LINKS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `group flex flex-col items-center gap-1 transition-colors hover:text-black ${
+                  isActive ? "text-black font-semibold" : ""
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <span>{item.label}</span>
+                  <span
+                    className={`h-[1.5px] bg-black transition-all duration-300 ${
+                      isActive ? "w-3/4" : "w-0 group-hover:w-1/2"
+                    }`}
+                  />
+                </>
+              )}
+            </NavLink>
+          ))}
+        </ul>
+
+        {/* Action Icons */}
+        <div className="flex items-center gap-5 sm:gap-6">
+          <Link
+            to="/collection"
+            aria-label="Search collection"
+            onClick={() => setShowSearch(true)}
+            className="p-1 rounded-full hover:bg-gray-100 transition-colors"
+          >
+            <img src={assets.search_icon} alt="" className="w-5" />
+          </Link>
+
+          <div className="relative" ref={profileRef}>
+            <button
+              type="button"
+              aria-label={token ? "Account menu" : "Sign in"}
+              aria-expanded={token ? profileOpen : undefined}
+              onClick={() =>
+                token ? setProfileOpen((prev) => !prev) : navigate("/login")
+              }
+              className="p-1 rounded-full hover:bg-gray-100 transition-colors cursor-pointer flex items-center"
+            >
+              <img src={assets.profile_icon} alt="" className="w-5" />
+            </button>
+
+            {token && profileOpen && (
+              <div className="absolute right-0 mt-2 w-44 rounded-xl border border-gray-200 bg-white py-2 shadow-lg z-50 text-sm text-gray-600">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setProfileOpen(false);
+                    navigate("/orders");
+                  }}
+                  className="w-full text-left px-4 py-2 hover:bg-gray-50 hover:text-black transition-colors cursor-pointer"
+                >
+                  Orders
+                </button>
+                <div className="my-1 border-t border-gray-100" />
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                >
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
+
+          <Link
+            to="/cart"
+            aria-label={`Cart (${cartCount} items)`}
+            className="relative p-1 rounded-full hover:bg-gray-100 transition-colors"
+          >
+            <img src={assets.cart_icon} alt="" className="w-5 min-w-5" />
+            <span className="absolute -right-0.5 -bottom-0.5 min-w-4 h-4 px-1 flex items-center justify-center bg-black text-white rounded-full text-[9px] font-medium leading-none">
+              {cartCount}
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            aria-label="Open menu"
+            onClick={() => setMobileOpen(true)}
+            className="p-1 rounded-md hover:bg-gray-100 transition-colors sm:hidden cursor-pointer"
+          >
+            <img className="w-5" src={assets.menu_icon} alt="" />
+          </button>
+        </div>
       </div>
-      {/* Sidebar menu for small screens */}
+
+      {/* Mobile Slide-Over Navigation Drawer */}
       <div
-        className={`absolute top-0 right-0 bottom-0 overflow-hidden bg-white transition-all ${
-          visible ? "w-full" : "w-0"
+        className={`fixed inset-0 z-50 sm:hidden transition-all duration-300 ${
+          mobileOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
         }`}
       >
-        <div className="flex flex-col text-gray-600">
-          <div onClick={() => setVisible(false)} className="flex items-center gap-4 p-3 cursor-pointer">
-            <img src={assets.dropdown_icon} className="h-4 rotate-180" />
-            <p>Back</p>
+        <div
+          onClick={() => setMobileOpen(false)}
+          className="absolute inset-0 bg-black/30 backdrop-blur-[1px]"
+        />
+        <nav
+          aria-label="Mobile navigation"
+          className={`absolute top-0 right-0 bottom-0 w-72 max-w-[82vw] bg-white shadow-2xl flex flex-col transition-transform duration-300 ease-out ${
+            mobileOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200">
+            <span className="text-xs font-semibold tracking-widest uppercase text-gray-500">
+              Menu
+            </span>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-2 text-sm text-gray-700 hover:text-black cursor-pointer"
+            >
+              <img src={assets.dropdown_icon} alt="" className="h-3.5 rotate-180" />
+              <span>Close</span>
+            </button>
           </div>
-          <NavLink onClick={() => setVisible(false)} className="py-2 pl-6 border" to="/">
-            HOME
-          </NavLink>
-          <NavLink onClick={() => setVisible(false)} className="py-2 pl-6 border" to="/collection">
-            COLLECTION
-          </NavLink>
-          <NavLink onClick={() => setVisible(false)} className="py-2 pl-6 border" to="/about">
-            ABOUT
-          </NavLink>
-          <NavLink onClick={() => setVisible(false)} className="py-2 pl-6 border" to="/contact">
-            CONTACT
-          </NavLink>
-        </div>
+
+          <div className="flex flex-col py-2 text-sm text-gray-700">
+            {NAV_LINKS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className={({ isActive }) =>
+                  `py-3.5 px-6 border-b border-gray-100 tracking-wider transition-colors ${
+                    isActive
+                      ? "bg-black text-white font-medium"
+                      : "hover:bg-gray-50"
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+        </nav>
       </div>
-    </div>
+    </header>
   );
 }
 

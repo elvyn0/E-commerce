@@ -6,7 +6,7 @@ function CartTotal() {
   const { currency, delivery_fee, getCartAmount, products } = useContext(ShopContext);
 
   if (!products || products.length === 0) {
-    return <dv>Loading cart totals...</dv>;
+    return <div className="text-sm text-gray-500">Loading cart totals...</div>;
   }
 
   const cartAmount = getCartAmount();
