@@ -32,16 +32,16 @@ const ProductItems = ({
   }, [optimizedSrc]);
 
   return (
-    <Link className="text-gray-700 cursor-pointer" to={`/product/${id}`}>
+    <Link className="group block text-gray-700 cursor-pointer" to={`/product/${id}`}>
       <div
-        className={`overflow-hidden bg-gray-100 ${
-          isLoaded ? "" : "aspect-[3/4] animate-pulse"
+        className={`relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-gray-100 ${
+          isLoaded ? "" : "animate-pulse"
         }`}
       >
         {optimizedSrc && (
           <img
             ref={imgRef}
-            className={`w-full h-auto hover:scale-110 transition-all duration-300 ease-in-out ${
+            className={`w-full h-full object-cover object-top group-hover:scale-105 transition-all duration-500 ease-out ${
               isLoaded ? "opacity-100" : "opacity-0"
             }`}
             src={optimizedSrc}
@@ -56,8 +56,10 @@ const ProductItems = ({
           />
         )}
       </div>
-      <p className="pt-3 pb-1 text-sm">{name}</p>
-      <p className="text-sm font-medium">
+      <p className="pt-3 pb-1 text-sm text-gray-700 group-hover:text-black transition-colors line-clamp-1">
+        {name}
+      </p>
+      <p className="text-sm font-semibold text-gray-900">
         {currency}
         {price}
       </p>

@@ -8,6 +8,16 @@
   font-family: outfit;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
  a.active hr{
   display: block;
  }
