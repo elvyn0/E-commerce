@@ -11,6 +11,7 @@ const ShopContextProvider = (props) => {
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
   const [products, setProducts] = useState([]);
+  const [isProductsLoading, setIsProductsLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [showSearch, setShowSearch] = useState(false);
   const [cartItems, setCartItems] = useState({});
@@ -108,6 +109,7 @@ const ShopContextProvider = (props) => {
 
   const getProductData = async () => {
     try {
+      setIsProductsLoading(true);
       const response = await axios.get(backendUrl + "/api/product/list");
 
       if (response.data.success) {
@@ -118,6 +120,8 @@ const ShopContextProvider = (props) => {
     } catch (error) {
       console.log(error);
       toast.error(error.message);
+    } finally {
+      setIsProductsLoading(false);
     }
   };
 
@@ -146,6 +150,7 @@ const ShopContextProvider = (props) => {
 
   const value = {
     products,
+    isProductsLoading,
     currency,
     delivery_fee,
     search,

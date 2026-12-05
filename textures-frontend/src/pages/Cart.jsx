@@ -3,6 +3,7 @@ import { ShopContext } from "../context/ShopContext";
 import Title from "../components/Title";
 import assets from "../assets/assets";
 import CartTotal from "../components/CartTotal";
+import { optimizeCloudinaryUrl } from "../utils/cloudinary";
 
 function Cart() {
   const { products, currency, cartItems, updateQuantity, navigate } = useContext(ShopContext);
@@ -43,7 +44,13 @@ function Cart() {
               className="py-4 border-t border-b text-gray-700 grid grid-cols-[4fr_0.5fr_0.5fr] sm:grid-cols-[4fr_2fr_0.5fr] items-center gap-4  hover:scale-110 transition ease-in-out mb-2"
             >
               <div className="flex items-start gap-6">
-                <img className="w-16 sm:w-20" src={productData.image[0]} />
+                <img
+                  className="w-16 sm:w-20"
+                  src={optimizeCloudinaryUrl(productData.image[0], { width: 200 })}
+                  alt={productData.name}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div>
                   <p className="text-xs sm:text-lg font-medium">{productData.name}</p>
                   <div className="flex items-center gap-5 mt-2">

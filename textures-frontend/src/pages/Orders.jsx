@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { ShopContext } from "../context/ShopContext";
 import Title from "../components/Title";
 import axios from "axios";
+import { optimizeCloudinaryUrl } from "../utils/cloudinary";
 
 function Orders() {
   const { backendUrl, token, currency } = useContext(ShopContext);
@@ -52,7 +53,13 @@ function Orders() {
           className="py-4 border-t border-b text-gray-700 flex flex-col md:flex-row mditems-center md:justify-between  gap-4"
         >
           <div className="flex items-start gap-6 text-sm">
-            <img className="w-16 sm:w-20" src={item.image[0]} />
+            <img
+              className="w-16 sm:w-20"
+              src={optimizeCloudinaryUrl(item.image[0], { width: 200 })}
+              alt={item.name}
+              loading="lazy"
+              decoding="async"
+            />
             <div>
               <p className="sm:text-base font-medium">{item.name}</p>
               <div className="flex items-center gap-3 mt-1 text-base text-gray-700">

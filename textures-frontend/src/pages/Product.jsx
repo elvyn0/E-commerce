@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { ShopContext } from "../context/ShopContext";
 import assets from "../assets/assets";
 import RelatedProducts from "../components/RelatedProducts";
+import { getCloudinarySrcSet, optimizeCloudinaryUrl } from "../utils/cloudinary";
 
 function Product() {
   const { productId } = useParams();
@@ -36,14 +37,25 @@ function Product() {
             {productData.image.map((item, index) => (
               <img
                 onClick={() => setImage(item)}
-                src={item}
+                src={optimizeCloudinaryUrl(item, { width: 240 })}
                 key={index}
+                alt={productData.name}
+                loading="lazy"
+                decoding="async"
                 className="w-[24%] sm:w-full sm:mb-3 flex-shrink-0 cursor-pointer hover:scale-90 transition ease-in-out "
               />
             ))}
           </div>
           <div className="w-full sm:w-[80%]">
-            <img src={image} className="w-full h-auto" />
+            <img
+              src={optimizeCloudinaryUrl(image, { width: 900 })}
+              srcSet={getCloudinarySrcSet(image, [500, 900, 1200])}
+              sizes="(min-width: 640px) 45vw, 100vw"
+              alt={productData.name}
+              decoding="async"
+              fetchPriority="high"
+              className="w-full h-auto"
+            />
           </div>
         </div>
 

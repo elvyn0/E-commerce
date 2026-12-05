@@ -1,5 +1,6 @@
 import React from "react";
 import assets from "../assets/assets";
+import { getCloudinarySrcSet, optimizeCloudinaryUrl } from "../utils/cloudinary";
 
 function Hero() {
   return (
@@ -19,7 +20,15 @@ function Hero() {
         </div>
       </div>
       {/*Hero Right Side */}
-      <img className="w-full sm:w-1/2 " src={assets.hero_img} />
+      <img
+        className="w-full sm:w-1/2"
+        src={optimizeCloudinaryUrl(assets.hero_img, { width: 1200 })}
+        srcSet={getCloudinarySrcSet(assets.hero_img, [640, 1024, 1440])}
+        sizes="(min-width: 640px) 50vw, 100vw"
+        alt="Latest arrivals"
+        decoding="async"
+        fetchPriority="high"
+      />
     </div>
   );
 }
